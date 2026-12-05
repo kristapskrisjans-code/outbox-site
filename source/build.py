@@ -94,7 +94,7 @@ page("index.html", "OUTBOX | Apps that work for you", "OUTBOX SIA is a Latvian s
   </div>
   <div class="about-box">
     <h3>About {COMPANY}</h3>
-    <p>{COMPANY} is a company registered in Latvia. Alongside our physical products (<a href="https://mezmoglobe.com">Mezmo Globe</a>, <a href="https://mezmopen.com">Mezmo Pen</a> and <a href="https://mezmotoys.com">Mezmo Toys</a>), we design and publish mobile apps under the OUTBOX name.</p>
+    <p>{COMPANY} is a company registered in Latvia. We design and publish mobile apps under the OUTBOX name.</p>
     <p class="mono small">REG. NO. {mark(REG_NO)} · {mark(ADDRESS).upper() if not ADDRESS.startswith('[') else mark(ADDRESS)}</p>
   </div>
 </section>
