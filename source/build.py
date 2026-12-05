@@ -60,7 +60,7 @@ shutil.copytree("assets", "site/assets")
 # ---------- Home ----------
 page("index.html", "OUTBOX | Apps that work for you", "OUTBOX SIA is a Latvian studio building simple, private mobile apps. Our first app, FineGuard, keeps parking and penalty fines from turning into late fees.", f"""
 <section class="hero">
-  <p class="kicker">APP STUDIO · ĀDAŽI, LATVIA</p>
+  <p class="kicker">APP STUDIO</p>
   <h1>Apps that think<br><span class="hl">outside the box.</span></h1>
   <p class="lead">{COMPANY} builds small, focused mobile apps that solve one everyday problem really well, and keep your data on your own phone.</p>
   <div class="cta"><a class="btn" href="fineguard.html">Meet FineGuard</a><a class="btn ghost" href="#about">About us</a></div>
