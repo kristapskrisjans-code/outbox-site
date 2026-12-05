@@ -68,3 +68,29 @@ details p{margin:10px 0 0}
 .foot p{margin:8px 0;font-size:15px;color:var(--muted)}
 .copy{font-size:13px!important;margin-top:28px!important}
 @media (max-width:560px){nav{gap:14px}nav a{font-size:14px}.app-card{flex-direction:column}.hero{padding:48px 0}}
+/* App tour */
+.tour{display:flex;flex-direction:column;gap:72px}
+.tour .block-head{margin-bottom:-24px}
+.show{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:64px;align-items:center}
+.show.flip{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
+.show.flip .phone{order:2}
+.phone{width:100%;max-width:320px;margin:0 auto;padding:10px;background:#111;border-radius:48px;box-shadow:0 30px 60px rgba(0,0,0,.22),inset 0 0 0 2px #333}
+.screen{position:relative;border-radius:38px;overflow:hidden;background:#EFECE6;aspect-ratio:390/844}
+.screen img{display:block;width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;width:0;height:0;animation:hop 1.6s ease-in-out infinite}
+.pin b{position:absolute;left:-15px;top:-62px;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#111;font:800 15px/30px Archivo,sans-serif;text-align:center;box-shadow:0 0 0 3px #111,0 6px 14px rgba(0,0,0,.3)}
+.pin i{position:absolute;left:-9px;top:-30px;width:18px;height:28px}
+.pin i::before{content:"";position:absolute;left:7px;top:0;width:4px;height:16px;background:var(--yellow);box-shadow:0 0 0 2px #111}
+.pin i::after{content:"";position:absolute;left:0;top:13px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid var(--yellow);filter:drop-shadow(0 2px 0 #111)}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.pin{animation:none}}
+.explain h3{font-size:clamp(26px,3.4vw,34px);font-weight:900;letter-spacing:-.4px;margin:6px 0 6px}
+.explain .sub{color:var(--muted);font-size:18px;margin:0 0 22px}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.points li{display:flex;gap:14px;align-items:flex-start}
+.points li>b{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#111;font:800 15px/30px Archivo,sans-serif;text-align:center}
+.points strong{display:block;font-size:17px}
+.points span{color:var(--muted);font-size:15.5px;line-height:1.45}
+@media (max-width:760px){.show,.show.flip{grid-template-columns:1fr;gap:28px}.show.flip .phone{order:0}.phone{max-width:280px}}
+.pin.up b{top:32px}
+.pin.up i{top:2px;transform:rotate(180deg)}

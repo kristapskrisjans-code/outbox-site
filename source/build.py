@@ -95,6 +95,49 @@ page("index.html", "OUTBOX | Apps that work for you", "OUTBOX SIA is a Latvian s
 </section>
 """, "apps")
 
+
+TOUR = [
+  ("home", "Your home screen", "Everything at a glance, sorted by what needs you first.", [
+    (30, 13.5, "How much you've saved", "Every fine paid on time adds to your total."),
+    (80, 17.5, "Your saver level", "Tap to see how powerful a saver you are. Share it with friends.", "up"),
+    (40, 34, "Smart ticket stacks", "Overdue in red, due soon in yellow, the rest after. Tap a stack to open it."),
+    (40, 92.5, "Scan ticket", "Snap a ticket or pick a file. FineGuard reads it for you."),
+    (70, 6.5, "Private badge", "A reminder that your tickets stay on this phone.", "up"),
+  ]),
+  ("scan", "Scan and check", "A photo becomes a ready-to-pay ticket in seconds.", [
+    (50, 44, "Saved only on your phone", "Shown every time, so you always know where your data is."),
+    (80, 54.5, "Copy any line", "Issuer, amount, account or reference straight into your banking app."),
+    (90.5, 54.5, "Fix anything", "Tap the pencil to correct a detail before saving."),
+    (50, 89, "Early-payment discount", "If the ticket offers one, FineGuard puts it front and center."),
+  ]),
+  ("ticket", "Pay the right amount", "Each ticket shows exactly what to pay, to whom, and by when.", [
+    (50, 32.5, "Discount countdown", "How much you keep by paying early, and how many days are left."),
+    (76, 49.5, "One-tap payment details", "Copy the amount, account and reference one by one."),
+    (42, 76, "Your reminder", "Pick the day and time. Reminders work even offline."),
+    (19, 97, "Mark as paid", "It moves to your paid pile and your savings go up."),
+  ]),
+  ("level", "Level up as you save", "Saving should feel like winning.", [
+    (50, 15.5, "Your current level", "From First save all the way to Legend."),
+    (86, 31, "See what's next", "Know exactly how far the next level is."),
+    (50, 92, "Achievements", "Unlock badges like Early bird and Hat trick, and share them."),
+  ]),
+  ("privacy", "Private by design", "No account. No database of your tickets. Not even we can see them.", [
+    (26, 20.5, "Stays on your phone", "Tickets, photos and savings are saved on this iPhone only.", "up"),
+    (57, 55, "Plain-language privacy", "Every promise explained, plus one tap to delete all your data."),
+  ]),
+]
+
+def tour_html():
+    rows = []
+    for i, (img, title, sub, pins) in enumerate(TOUR):
+        marks = "".join(f'<span class="pin{' up' if len(pin) > 4 else ''}" style="left:{pin[0]}%;top:{pin[1]}%;animation-delay:{k*0.18:.2f}s"><b>{k+1}</b><i></i></span>' for k, pin in enumerate(pins))
+        items = "".join(f'<li><b>{k+1}</b><div><strong>{t}</strong><span>{d}</span></div></li>' for k, (_, _, t, d, *_) in enumerate(pins))
+        rows.append(f"""<div class="show{' flip' if i % 2 else ''}">
+    <div class="phone"><div class="screen"><img src="assets/shots/{img}.webp" alt="FineGuard: {title}" width="390" height="844" loading="lazy">{marks}</div></div>
+    <div class="explain"><p class="mono">{i+1:02d} / {len(TOUR):02d}</p><h3>{title}</h3><p class="sub">{sub}</p><ol class="points">{items}</ol></div>
+  </div>""")
+    return "\n  ".join(rows)
+
 # ---------- FineGuard ----------
 page("fineguard.html", "FineGuard | Never pay a late fee again", "FineGuard scans parking tickets and penalty notices, reminds you before deadlines and helps you catch early-payment discounts. Private: your tickets stay on your phone.", """
 <section class="hero product">
@@ -103,6 +146,11 @@ page("fineguard.html", "FineGuard | Never pay a late fee again", "FineGuard scan
   <h1>Don't let them squeeze out<br><span class="hl">more than you owe.</span></h1>
   <p class="lead">Scan a parking ticket or penalty notice. FineGuard reads the amount and deadline, reminds you in time, and shows how much you save by paying early.</p>
   <p class="mono badge">COMING SOON TO THE APP STORE</p>
+</section>
+
+<section class="block tour">
+  <div class="block-head"><h2>See it in action</h2><span class="mono">A QUICK TOUR</span></div>
+  """ + tour_html() + """
 </section>
 
 <section class="block">
