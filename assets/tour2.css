@@ -57,3 +57,5 @@
 .ink .halo.h{stroke-width:9.5}
 .m2 .phone{margin:0 auto}
 .m1 .points li>b,.m2 .points li>b{font:700 22px/30px Caveat,cursive;border:2px solid #111;box-shadow:2px 2px 0 #111;border-radius:52% 48% 55% 45% / 47% 55% 45% 53%}
+.m2 .stage{padding-top:64px}
+@media (max-width:860px){.m2 .stage{padding-top:40px}}

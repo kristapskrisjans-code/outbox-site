@@ -17,59 +17,75 @@
       const x = +el.dataset.x, y = +el.dataset.y;
       const side = x < 50 ? 'left' : 'right';
       el.classList.toggle('left', side === 'left'); el.classList.toggle('right', side === 'right');
-      return { el, i, side, tx: px + pw * x / 100, ty: py + ph * y / 100 };
+      const ly = el.dataset.ly != null ? py + ph * (+el.dataset.ly) / 100 : null;
+      return { el, i, side, vin: el.dataset.in === 'v', ly, tx: px + pw * x / 100, ty: py + ph * y / 100 };
     });
-    // place tags beside the phone, then push apart so they never overlap
-    const gap = wide ? 70 : (narrow ? 12 : 34);
+    // place tags beside the phone (a little above or below the target so arrows swoop), never overlapping
+    const gap = wide ? 74 : (narrow ? 10 : 34);
     for (const side of ['left', 'right']) {
-      const list = items.filter(o => o.side === side).sort((a, b) => a.ty - b.ty);
+      const list = items.filter(o => o.side === side).sort((a, b) => (a.ly ?? a.ty) - (b.ly ?? b.ty));
       let bottom = -Infinity;
-      for (const o of list) {
+      list.forEach((o, k) => {
         const w = o.el.offsetWidth, h = o.el.offsetHeight, nh = o.el.querySelector('.num').offsetHeight;
-        let top = o.ty - nh / 2 - (wide ? 6 : 0);
-        top = Math.max(top, bottom + (wide ? 22 : 12));
-        top = Math.min(Math.max(top, -10), S.height - h + 10);
-        o.el.style.top = top + 'px';
+        const swing = narrow ? 0 : (k % 2 ? 26 : -26);
+        let top = (o.ly ?? o.ty + swing) - nh / 2;
+        top = Math.max(top, bottom + (wide ? 22 : 10), 0);
+        o.top = top; o.h = h;
         o.el.style.left = (side === 'left' ? pl - gap - w : pr + gap) + 'px';
         bottom = top + h;
+      });
+      // if the last ones ran past the bottom, push the stack back up without overlaps
+      let limit = S.height;
+      for (let k = list.length - 1; k >= 0; k--) {
+        const o = list[k];
+        o.top = Math.min(o.top, limit - o.h);
+        limit = o.top - (wide ? 22 : 10);
       }
+      list.forEach(o => { o.el.style.top = o.top + 'px'; });
     }
-    // draw
+    const ptop = phone.top - S.top;
     svg.innerHTML = '';
     for (const o of items) {
       const n = o.el.querySelector('.num').getBoundingClientRect();
       const cx = n.left - S.left + n.width / 2, cy = n.top - S.top + n.height / 2;
-      let dx = o.tx - cx, dy = o.ty - cy; const len = Math.hypot(dx, dy) || 1;
-      const ux = dx / len, uy = dy / len;
-      const sx = cx + ux * (n.width / 2 + 5), sy = cy + uy * (n.height / 2 + 5);
-      const ex = o.tx - ux * 3, ey = o.ty - uy * 3;
       const seed = si * 17 + o.i * 5 + 1;
-      const bend = (o.i % 2 ? 1 : -1) * Math.min(60, len * 0.22) * (0.7 + rnd(seed) * 0.5);
-      const mx = (sx + ex) / 2 - uy * bend, my = (sy + ey) / 2 + ux * bend;
-      // sample the curve with a little wobble, like a pen
+      const ex = o.tx, ey = o.ty;
+      // entry point just outside the phone; from there a short straight stroke to the target
+      let ix, iy, hx, hy;
+      if (o.vin) { ix = ex; iy = ptop - 8; hx = 0; hy = 1; }
+      else if (o.side === 'left') { ix = pl - 8; iy = ey; hx = 1; hy = 0; }
+      else { ix = pr + 8; iy = ey; hx = -1; hy = 0; }
+      // start on the number's edge, heading toward the phone
+      let sdx = ix - cx, sdy = iy - cy; const sl = Math.hypot(sdx, sdy) || 1;
+      const sx = cx + sdx / sl * (n.width / 2 + 5), sy = cy + sdy / sl * (n.height / 2 + 5);
+      // curve: leave the number sideways, arrive at the entry point already pointing at the target
+      const reach = Math.max(28, Math.hypot(ix - sx, iy - sy) * 0.55);
+      const c1x = o.vin ? sx - (sx - ix) * 0.5 : sx + hx * reach, c1y = o.vin ? sy : sy;
+      const c2x = ix - hx * reach, c2y = iy - hy * reach;
       const pts = [];
-      for (let k = 0; k <= 18; k++) {
-        const t = k / 18, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
-        let x = a * sx + b * mx + c * ex, y = a * sy + b * my + c * ey;
-        const w = Math.sin(t * Math.PI) * 1.6 * (rnd(seed + k) - 0.5);
-        x += -uy * w; y += ux * w; pts.push([x, y]);
+      for (let k = 0; k <= 22; k++) {
+        const t = k / 22, u = 1 - t;
+        let x = u*u*u*sx + 3*u*u*t*c1x + 3*u*t*t*c2x + t*t*t*ix;
+        let y = u*u*u*sy + 3*u*u*t*c1y + 3*u*t*t*c2y + t*t*t*iy;
+        const w = Math.sin(t * Math.PI) * 2 * (rnd(seed + k) - 0.5);
+        x += w; y += w * 0.6; pts.push([x, y]);
       }
+      pts.push([ex - hx * 2, ey - hy * 2]);
       let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
-      for (let k = 1; k < pts.length - 1; k++) {
+      for (let k = 1; k < pts.length - 2; k++) {
         const [x1, y1] = pts[k], [x2, y2] = pts[k + 1];
         d += ` Q${x1.toFixed(1)},${y1.toFixed(1)} ${((x1 + x2) / 2).toFixed(1)},${((y1 + y2) / 2).toFixed(1)}`;
       }
-      d += ` L${ex.toFixed(1)},${ey.toFixed(1)}`;
-      // arrow head follows the end of the curve
-      let hx = ex - mx, hy = ey - my; const hl = Math.hypot(hx, hy) || 1; hx /= hl; hy /= hl;
-      const H = 15, A = 0.5 + rnd(seed + 40) * 0.12;
-      const l = [ex - H * (hx * Math.cos(A) - hy * Math.sin(A)), ey - H * (hy * Math.cos(A) + hx * Math.sin(A))];
-      const r = [ex - H * (hx * Math.cos(-A) - hy * Math.sin(-A)), ey - H * (hy * Math.cos(-A) + hx * Math.sin(-A))];
+      d += ` L${ix.toFixed(1)},${iy.toFixed(1)} L${(ex - hx * 2).toFixed(1)},${(ey - hy * 2).toFixed(1)}`;
+      const tx = ex - hx * 2, ty = ey - hy * 2;
+      const H = 14, A = 0.5 + rnd(seed + 40) * 0.12;
+      const l = [tx - H * (hx * Math.cos(A) - hy * Math.sin(A)), ty - H * (hy * Math.cos(A) + hx * Math.sin(A))];
+      const r = [tx - H * (hx * Math.cos(-A) - hy * Math.sin(-A)), ty - H * (hy * Math.cos(-A) + hx * Math.sin(-A))];
       const g = document.createElementNS(NS, 'g');
-      g.style.setProperty('--bx', (-hx * 7).toFixed(1) + 'px'); g.style.setProperty('--by', (-hy * 7).toFixed(1) + 'px');
+      g.style.setProperty('--bx', (-hx * 6).toFixed(1) + 'px'); g.style.setProperty('--by', (-hy * 6).toFixed(1) + 'px');
       const body = document.createElementNS(NS, 'path'); body.setAttribute('class', 'body'); body.setAttribute('d', d);
       const head = document.createElementNS(NS, 'path'); head.setAttribute('class', 'head');
-      head.setAttribute('d', `M${l[0].toFixed(1)},${l[1].toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)} L${r[0].toFixed(1)},${r[1].toFixed(1)}`);
+      head.setAttribute('d', `M${l[0].toFixed(1)},${l[1].toFixed(1)} L${tx.toFixed(1)},${ty.toFixed(1)} L${r[0].toFixed(1)},${r[1].toFixed(1)}`);
       const hb = body.cloneNode(), hh = head.cloneNode();
       hb.setAttribute('class', 'halo'); hh.setAttribute('class', 'halo h');
       g.append(hb, hh, body, head); svg.append(g);

@@ -138,6 +138,70 @@ def tour_html():
   </div>""")
     return "\n  ".join(rows)
 
+# Arrow tour: (x %, y %) is the exact spot on the screenshot the arrow points at.
+TOUR2 = [
+  # (x %, y %) = where the arrow tip lands: the side of an element, reached without crossing any text.
+  ("home", "Your home screen", "Everything at a glance, sorted by what needs you first.", [
+    (5, 15, "How much you've saved", "Every fine paid on time adds to your total."),
+    (89, 14, "Your saver level", "Tap it to see how powerful a saver you are. Share it with friends."),
+    (5, 38, "Smart ticket stacks", "Overdue in red, due soon in yellow. Tap a stack to open it."),
+    (5, 94.5, "Scan ticket", "Snap a ticket or pick a file. FineGuard reads it for you."),
+    (73, 2.3, "Private badge", "Your tickets stay on this phone.", {"in": "v", "ly": -8}),
+  ]),
+  ("scan", "Scan and check", "A photo becomes a ready-to-pay ticket in seconds.", [
+    (4.5, 43.5, "Saved only on your phone", "Shown every time, so you know where your data is."),
+    (85, 58.6, "Copy any line", "Straight into your banking app."),
+    (92.5, 62, "Fix anything", "Tap the pencil to correct a detail."),
+    (5, 93, "Early-payment discount", "If the ticket has one, it's front and center."),
+  ]),
+  ("ticket", "Pay the right amount", "Exactly what to pay, to whom, and by when.", [
+    (5, 38, "Discount countdown", "What you keep by paying early, and the days left."),
+    (96, 56.5, "One-tap payment details", "Copy amount, account and reference."),
+    (5, 79.5, "Your reminder", "Pick the day and time. Works even offline."),
+    (5, 98, "Mark as paid", "Off to your paid pile, and your savings go up."),
+  ]),
+  ("level", "Level up as you save", "Saving should feel like winning.", [
+    (5, 21, "Your current level", "From First save all the way to Legend."),
+    (95.5, 32.4, "What's next", "See how far the next level is."),
+    (5, 95, "Achievements", "Unlock badges like Early bird and share them."),
+  ]),
+  ("privacy", "Private by design", "No account. No ticket database. Not even we can see them.", [
+    (97.5, 15, "Stays on your phone", "Tickets, photos and savings live on this iPhone only."),
+    (97.5, 52, "Plain-language privacy", "Every promise explained, plus delete all in one tap."),
+  ]),
+]
+
+def tour2_html(mode):
+    rows = []
+    for i, (img, title, sub, pins) in enumerate(TOUR2):
+        def attrs(pin):
+            o = pin[4] if len(pin) > 4 else {}
+            return f'data-x="{pin[0]}" data-y="{pin[1]}" data-in="{o.get("in", "h")}"' + (f' data-ly="{o["ly"]}"' if "ly" in o else "")
+        data = "".join(f'<div class="tag" {attrs(pin)}><span class="num">{k+1}</span><div class="txt"><strong>{pin[2]}</strong><span>{pin[3]}</span></div></div>' for k, pin in enumerate(pins))
+        items = "".join(f'<li><b>{k+1}</b><div><strong>{pin[2]}</strong><span>{pin[3]}</span></div></li>' for k, pin in enumerate(pins))
+        head = f'<p class="mono">{i+1:02d} / {len(TOUR2):02d}</p><h3>{title}</h3><p class="sub">{sub}</p>'
+        stage = f'<div class="stage"><svg class="ink" aria-hidden="true"></svg><div class="phone"><div class="screen"><img src="assets/shots/{img}.webp" alt="FineGuard: {title}" width="390" height="844">{"" if mode else ""}</div></div>{data}</div>'
+        if mode == 1:
+            rows.append(f'<div class="t2 m1{" flip" if i % 2 else ""}">{stage}<div class="explain">{head}<ol class="points">{items}</ol></div></div>')
+        else:
+            rows.append(f'<div class="t2 m2"><div class="explain center">{head}</div>{stage}<ol class="points narrow-only">{items}</ol></div>')
+    return "\n".join(rows)
+
+TOUR_HEAD = '<link rel="stylesheet" href="assets/tour2.css"><script src="assets/tour2.js" defer></script>'
+
+def preview(mode):
+    other = 2 if mode == 1 else 1
+    page(f"preview-arrows-{mode}.html", f"Tour preview {mode} | OUTBOX", "Preview", f"""
+<section class="block">
+  <p class="kicker">PREVIEW {mode} OF 2 · NOT LINKED FROM THE SITE</p>
+  <h2>{"Numbers by the phone, explanations on the side" if mode == 1 else "Explanations right next to each arrow"}</h2>
+  <p><a href="preview-arrows-{other}.html">Switch to option {other} →</a></p>
+</section>
+<section class="block tour2 mode{mode}">
+""" + tour2_html(mode) + """
+</section>
+""", "apps", head='<meta name="robots" content="noindex"><link rel="stylesheet" href="assets/tour2.css"><script src="assets/tour2.js" defer></script>')
+
 # ---------- FineGuard ----------
 page("fineguard.html", "FineGuard | Never pay a late fee again", "FineGuard scans parking tickets and penalty notices, reminds you before deadlines and helps you catch early-payment discounts. Private: your tickets stay on your phone.", """
 <section class="hero product">
@@ -148,9 +212,9 @@ page("fineguard.html", "FineGuard | Never pay a late fee again", "FineGuard scan
   <p class="mono badge">COMING SOON TO THE APP STORE</p>
 </section>
 
-<section class="block tour">
+<section class="block tour2 mode2">
   <div class="block-head"><h2>See it in action</h2><span class="mono">A QUICK TOUR</span></div>
-  """ + tour_html() + """
+  """ + tour2_html(2) + """
 </section>
 
 <section class="block">
@@ -172,65 +236,7 @@ page("fineguard.html", "FineGuard | Never pay a late fee again", "FineGuard scan
   <div class="block-head"><h2>Questions?</h2></div>
   <p>Visit <a href="support.html">FineGuard support</a> or email us. We answer every message.</p>
 </section>
-""", "apps")
-
-# Arrow tour: (x %, y %) is the exact spot on the screenshot the arrow points at.
-TOUR2 = [
-  ("home", "Your home screen", "Everything at a glance, sorted by what needs you first.", [
-    (24, 14, "How much you've saved", "Every fine paid on time adds to your total."),
-    (80, 12, "Your saver level", "Tap it to see how powerful a saver you are. Share it with friends."),
-    (12, 38, "Smart ticket stacks", "Overdue in red, due soon in yellow. Tap a stack to open it."),
-    (30, 94.5, "Scan ticket", "Snap a ticket or pick a file. FineGuard reads it for you."),
-    (72, 5.5, "Private badge", "Your tickets stay on this phone."),
-  ]),
-  ("scan", "Scan and check", "A photo becomes a ready-to-pay ticket in seconds.", [
-    (12, 44.5, "Saved only on your phone", "Shown every time, so you know where your data is."),
-    (82, 57.5, "Copy any line", "Straight into your banking app."),
-    (91, 63.5, "Fix anything", "Tap the pencil to correct a detail."),
-    (12, 95, "Early-payment discount", "If the ticket has one, it's front and center."),
-  ]),
-  ("ticket", "Pay the right amount", "Exactly what to pay, to whom, and by when.", [
-    (12, 38.5, "Discount countdown", "What you keep by paying early, and the days left."),
-    (85, 52.5, "One-tap payment details", "Copy amount, account and reference."),
-    (12, 79, "Your reminder", "Pick the day and time. Works even offline."),
-    (14, 98, "Mark as paid", "Off to your paid pile, and your savings go up."),
-  ]),
-  ("level", "Level up as you save", "Saving should feel like winning.", [
-    (12, 20, "Your current level", "From First save all the way to Legend."),
-    (88, 32.5, "What's next", "See how far the next level is."),
-    (12, 95, "Achievements", "Unlock badges like Early bird and share them."),
-  ]),
-  ("privacy", "Private by design", "No account. No ticket database. Not even we can see them.", [
-    (88, 15, "Stays on your phone", "Tickets, photos and savings live on this iPhone only."),
-    (88, 57, "Plain-language privacy", "Every promise explained, plus delete all in one tap."),
-  ]),
-]
-
-def tour2_html(mode):
-    rows = []
-    for i, (img, title, sub, pins) in enumerate(TOUR2):
-        data = "".join(f'<div class="tag" data-x="{x}" data-y="{y}"><span class="num">{k+1}</span><div class="txt"><strong>{t}</strong><span>{d}</span></div></div>' for k, (x, y, t, d) in enumerate(pins))
-        items = "".join(f'<li><b>{k+1}</b><div><strong>{t}</strong><span>{d}</span></div></li>' for k, (_, _, t, d) in enumerate(pins))
-        head = f'<p class="mono">{i+1:02d} / {len(TOUR2):02d}</p><h3>{title}</h3><p class="sub">{sub}</p>'
-        stage = f'<div class="stage"><svg class="ink" aria-hidden="true"></svg><div class="phone"><div class="screen"><img src="assets/shots/{img}.webp" alt="FineGuard: {title}" width="390" height="844">{"" if mode else ""}</div></div>{data}</div>'
-        if mode == 1:
-            rows.append(f'<div class="t2 m1{" flip" if i % 2 else ""}">{stage}<div class="explain">{head}<ol class="points">{items}</ol></div></div>')
-        else:
-            rows.append(f'<div class="t2 m2"><div class="explain center">{head}</div>{stage}<ol class="points narrow-only">{items}</ol></div>')
-    return "\n".join(rows)
-
-def preview(mode):
-    other = 2 if mode == 1 else 1
-    page(f"preview-arrows-{mode}.html", f"Tour preview {mode} | OUTBOX", "Preview", f"""
-<section class="block">
-  <p class="kicker">PREVIEW {mode} OF 2 · NOT LINKED FROM THE SITE</p>
-  <h2>{"Numbers by the phone, explanations on the side" if mode == 1 else "Explanations right next to each arrow"}</h2>
-  <p><a href="preview-arrows-{other}.html">Switch to option {other} →</a></p>
-</section>
-<section class="block tour2 mode{mode}">
-""" + tour2_html(mode) + """
-</section>
-""", "apps", head='<meta name="robots" content="noindex"><link rel="stylesheet" href="assets/tour2.css"><script src="assets/tour2.js" defer></script>')
+""", "apps", head=TOUR_HEAD)
 
 # ---------- FineGuard privacy policy ----------
 page("fineguard-privacy.html", "FineGuard privacy policy", "How FineGuard handles your data: tickets are stored only on your device.", f"""
@@ -312,8 +318,6 @@ page("privacy.html", "Website privacy | OUTBOX", "Privacy notice for this websit
 </article>
 """)
 
-preview(1)
-preview(2)
 
 with open("site/CNAME", "w") as f:
     f.write(DOMAIN + "\n")
