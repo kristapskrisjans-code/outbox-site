@@ -147,6 +147,7 @@ TOUR2 = [
     (5, 38, "Smart ticket stacks", "Overdue in red, due soon in yellow. Tap a stack to open it."),
     (5, 94.5, "Scan ticket", "Snap a ticket or pick a file. FineGuard reads it for you."),
     (73, 2.3, "Private badge", "Your tickets stay on this phone.", {"in": "v", "ly": -8}),
+    (95.5, 84, "Get inspired to save more", "Fun saver scenes, money tips and reviews from other savers."),
   ]),
   ("scan", "Scan and check", "A photo becomes a ready-to-pay ticket in seconds.", [
     (4.5, 43.5, "Saved only on your phone", "Shown every time, so you know where your data is."),
@@ -164,6 +165,11 @@ TOUR2 = [
     (5, 21, "Your current level", "From First save all the way to Legend."),
     (95.5, 32.4, "What's next", "See how far the next level is."),
     (5, 95, "Achievements", "Unlock badges like Early bird and share them."),
+  ]),
+  ("share", "Share how great a saver you are", "Turn your level and savings into a picture for your friends.", [
+    (17.5, 55, "Your saver card", "Your level and what you've saved, in one picture."),
+    (91.5, 81.5, "Show or hide the amount", "Keep the number to yourself if you like."),
+    (5, 94.5, "Share anywhere", "Messages, WhatsApp, Instagram and more. Only the picture is shared, never your tickets."),
   ]),
   ("privacy", "Private by design", "No account. No ticket database. Not even we can see them.", [
     (97.5, 15, "Stays on your phone", "Tickets, photos and savings live on this iPhone only."),
