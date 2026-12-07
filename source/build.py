@@ -74,7 +74,7 @@ page("index.html", "OUTBOX | Apps that work for you", "OUTBOX SIA is a Latvian s
       <div>
         <p class="mono tag">IPHONE · COMING TO THE APP STORE</p>
         <h3>FineGuard</h3>
-        <p>Scan a parking ticket or penalty notice and get reminded before the deadline, so you pay what you owe, not a cent more in late fees.</p>
+        <p>Scan a parking ticket, speeding ticket or any penalty notice and get reminded before the deadline, so you pay what you owe, not a cent more in late fees.</p>
         <span class="more">Learn more →</span>
       </div>
     </a>
@@ -214,7 +214,7 @@ page("fineguard.html", "FineGuard | Never pay a late fee again", "FineGuard scan
   <img class="big-icon" src="assets/fineguard-icon.png" alt="FineGuard app icon" width="120" height="120">
   <p class="kicker">FINEGUARD · FOR IPHONE</p>
   <h1>Don't let them squeeze out<br><span class="hl">more than you owe.</span></h1>
-  <p class="lead">Scan a parking ticket or penalty notice. FineGuard reads the amount and deadline, reminds you in time, and shows how much you save by paying early.</p>
+  <p class="lead">Scan a parking ticket, speeding ticket or any penalty notice. FineGuard reads the amount and deadline, reminds you in time, and shows how much you save by paying early.</p>
   <p class="mono badge">COMING SOON TO THE APP STORE</p>
 </section>
 
