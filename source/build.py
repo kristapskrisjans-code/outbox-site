@@ -6,7 +6,7 @@ EMAIL   = f"hello@{DOMAIN}"         # contact / support email
 REG_NO  = "40203057659"   # Uzņēmumu reģistra numurs
 VAT_NO  = ""                        # PVN numurs, if any
 ADDRESS = "Ubelu 16, Adazi, LV-2164, Latvia"
-UPDATED = "5 December 2026"
+UPDATED = "8 December 2026"
 
 COMPANY = "OUTBOX SIA"
 YEAR = datetime.date.today().year
@@ -272,9 +272,12 @@ page("fineguard-privacy.html", "FineGuard privacy policy", "How FineGuard handle
   <h2>Sharing</h2>
   <p>If you use “Share”, FineGuard creates an image of your level, achievement or savings on your device and opens the standard iOS share sheet. Nothing is shared unless you choose a destination yourself. You can hide the amount you saved before sharing.</p>
 
+  <h2>Newsletter (optional)</h2>
+  <p>When you first open FineGuard, and later in Settings, you can choose to join our newsletter about FineGuard and new apps from {COMPANY}. Only if you type your email and tick the box, your email address and the country you picked in the welcome questions are sent to our newsletter provider, MailerLite (UAB MailerLite, Lithuania, EU), which stores them for us. You receive a confirmation email first, and every email has an unsubscribe link. Your tickets are never sent. Our legal basis is your consent, which you can withdraw at any time. The other welcome-question answers stay on your phone.</p>
+
   <h2>What we do not do</h2>
   <ul>
-    <li>No account, login or user profile.</li>
+    <li>No account, login or user profile. (The optional newsletter only keeps your email.)</li>
     <li>No advertising, no ad tracking, no selling or renting of data.</li>
     <li>No analytics or tracking SDKs collecting your personal data.</li>
   </ul>
@@ -319,6 +322,7 @@ page("privacy.html", "Website privacy | OUTBOX", "Privacy notice for this websit
   <h1>Website privacy</h1>
   <p class="mono small">LAST UPDATED: {UPDATED.upper()}</p>
   <p>This website is operated by {COMPANY}, reg. no. {mark(REG_NO)}, {mark(ADDRESS)}. It uses no cookies, no analytics and no tracking. Our hosting provider may keep standard technical logs (such as IP address and time of request) for security for a short period. Fonts are loaded from Google Fonts.</p>
+  <p>If you join our newsletter (in one of our apps), your email address is stored by our newsletter provider MailerLite (UAB MailerLite, Lithuania, EU) only to send you the newsletter; unsubscribe anytime with the link in any email.</p>
   <p>If you email us, we use your message and address only to reply and delete them when no longer needed. For our apps, see each app's own policy, for example the <a href="fineguard-privacy.html">FineGuard privacy policy</a>.</p>
   <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </article>
