@@ -273,7 +273,7 @@ page("fineguard-privacy.html", "FineGuard privacy policy", "How FineGuard handle
   <p>If you use “Share”, FineGuard creates an image of your level, achievement or savings on your device and opens the standard iOS share sheet. Nothing is shared unless you choose a destination yourself. You can hide the amount you saved before sharing.</p>
 
   <h2>Newsletter (optional)</h2>
-  <p>When you first open FineGuard, and later in Settings, you can choose to join our newsletter about FineGuard and new apps from {COMPANY}. Only if you type your email and tick the box, your email address and the country you picked in the welcome questions are sent to our newsletter provider, MailerLite (UAB MailerLite, Lithuania, EU), which stores them for us. You receive a confirmation email first, and every email has an unsubscribe link. Your tickets are never sent. Our legal basis is your consent, which you can withdraw at any time. The other welcome-question answers stay on your phone.</p>
+  <p>When you first open FineGuard, and later in Settings, you can choose to join our newsletter about FineGuard and new apps from {COMPANY}. Only if you type your email and tick the box, your email address is sent to our newsletter provider, MailerLite (UAB MailerLite, Lithuania, EU), which stores them for us. You receive a confirmation email first, and every email has an unsubscribe link. Your tickets are never sent. Our legal basis is your consent, which you can withdraw at any time. Your welcome-question answers stay on your phone.</p>
 
   <h2>What we do not do</h2>
   <ul>
